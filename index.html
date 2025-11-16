@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iPhone & Windows SideStore Kurulum Rehberi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Özel kaydırma çubuğu */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111827; /* bg-gray-900 */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #374151; /* bg-gray-700 */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4b5563; /* bg-gray-600 */
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 antialiased">
+
+    <!-- Ana İçerik Konteyneri -->
+    <div class="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+
+        <!-- Başlık -->
+        <header class="mb-12">
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4 text-center">
+                iPhone & Windows için
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500">
+                    Kapsamlı SideStore Rehberi
+                </span>
+            </h1>
+            <p class="text-center text-lg text-gray-400">.ipa Yükleme, Uygulama Kaynakları ve Güvenlik Analizi</p>
+        </header>
+
+        <!-- İçindekiler -->
+        <nav class="bg-gray-800 rounded-lg p-6 mb-12 shadow-lg">
+            <h2 class="text-2xl font-bold mb-5 text-white flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+                İçindekiler
+            </h2>
+            <ul class="space-y-2">
+                <li><a href="#bolum1" class="text-blue-400 hover:text-blue-300 hover:underline transition-colors duration-200">Bölüm 1: Sideloading'e Başlamadan Önce (Stratejik Değerlendirme)</a></li>
+                <li><a href="#bolum2" class="text-blue-400 hover:text-blue-300 hover:underline transition-colors duration-200">Bölüm 2: Faz 1 - Windows PC'nin Hazırlanması (Kritik Adım)</a></li>
+                <li><a href="#bolum3" class="text-blue-400 hover:text-blue-300 hover:underline transition-colors duration-200">Bölüm 3: Faz 2 - SideStore için İlk Kurulum (Windows Üzerinden)</a></li>
+                <li><a href="#bolum4" class="text-blue-400 hover:text-blue-300 hover:underline transition-colors duration-200">Bölüm 4: Faz 3 - iPhone Cihaz Yapılandırması (Geliştirici Modu)</a></li>
+                <li><a href="#bolum5" class="text-blue-400 hover:text-blue-300 hover:underline transition-colors duration-200">Bölüm 5: Faz 4 - SideStore'un Cihaz Üzerinde Yapılandırılması</a></li>
+                <li><a href="#bolum6" class="text-blue-400 hover:text-blue-300 hover:underline transition-colors duration-200">Bölüm 6: SideStore ile .ipa Uygulamalarını Yükleme</a></li>
+                <li><a href="#bolum7" class="text-blue-400 hover:text-blue-300 hover:underline transition-colors duration-200">Bölüm 7: Gelişmiş Kullanım: JIT ve Otomatik Yenileme</a></li>
+                <li><a href="#bolum8" class="text-blue-400 hover:text-blue-300 hover:underline transition-colors duration-200">Bölüm 8: Analiz: "Yamalanmış" .ipa Dosyalarını Bulma (Spotify vb.)</a></li>
+                <li><a href="#bolum9" class="text-blue-400 hover:text-blue-300 hover:underline transition-colors duration-200">Bölüm 9: Sonuç ve En İyi Uygulama Yöntemleri</a></li>
+            </ul>
+        </nav>
+
+        <!-- Ana Makale İçeriği -->
+        <article class="prose prose-invert lg:prose-xl max-w-none">
+            
+            <!-- Bölüm 1 -->
+            <section id="bolum1" class="mb-12">
+                <h2 class="text-2xl sm:text-3xl font-bold text-blue-300 mt-12 mb-6 border-b-2 border-gray-700 pb-2">Bölüm 1: Giriş ve Stratejik Değerlendirme: Sideloading'e Başlamadan Önce</h2>
+                
+                <p>Bu rapor, bir iPhone cihazına, Apple App Store'un küratörlüğündeki ekosistemi dışında kalan uygulamaları yüklemek için (bu işlem "sideloading" veya "yan yükleme" olarak bilinir) SideStore aracının nasıl kurulacağını ve kullanılacağını detaylandırmak amacıyla hazırlanmıştır. SideStore, iOS 14 ve üzeri sürümlerde çalışan, AltStore'un bir çatalı (fork) olan ve uygulamaları bilgisayar bağlantısı olmadan yenileme yeteneği ile öne çıkan bir araçtır.</p>
+                <p>Yan yükleme, genellikle karıştırılsa da, "jailbreak" işleminden temelde farklıdır. Jailbreak, işletim sisteminin kök (root) erişimini açarak tüm güvenlik katmanlarını kaldırırken, sideloading, Apple'ın mevcut geliştirici altyapısını kullanarak uygulamaları cihazın "sanal alan" (sandbox) kısıtlamaları dahilinde imzalar ve yükler. SideStore'un temel avantajı, bu imzalama ve yenileme işlemini, ilk kurulumun ardından bir bilgisayara (PC) fiziksel olarak bağlanma zorunluluğu olmadan, doğrudan cihaz üzerinden gerçekleştirebilmesidir.</p>
+
+                <!-- Kritik Risk Uyarısı -->
+                <div class="bg-red-900/30 border-l-4 border-red-500 text-red-200 p-5 rounded-md my-6 shadow-lg">
+                    <h3 class="text-xl font-bold text-red-400 mb-3 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </svg>
+                        Kritik Risk Değerlendirmesi (Kullanıcı Brifingi)
+                    </h3>
+                    <p class="mb-3">Bu teknik işlemlere başlamadan önce, Apple'ın resmi olarak desteklemediği bu yola girmenin doğasında var olan risklerin tam olarak anlaşılması zorunludur.</p>
+                    <ol class="list-decimal pl-6 space-y-2">
+                        <li><strong>Kötü Amaçlı Yazılım (Malware) Tehdidi:</strong> En ciddi risk, Apple'ın App Store İnceleme (App Review) sürecini tamamen atlatmaktır. Güvenilmeyen veya doğrulanmamış kaynaklardan elde edilen <code>.ipa</code> dosyaları, reklam yazılımları (adware), casus yazılımlar (spyware), veri hırsızları veya fidye yazılımları (ransomware) gibi kötü amaçlı kodlar içerebilir.</li>
+                        <li><strong>Apple ID Hesap Riski:</strong> Yan yükleme süreci, AltServer ve SideStore gibi araçlara Apple ID kimlik bilgilerinin girilmesini gerektirir. Bu durum, "banlanma riski" (hesabın yasaklanması) taşıyabilir.</li>
+                    </ol>
+                </div>
+
+                <!-- Uzman Tavsiyesi -->
+                <div class="bg-blue-900/30 border-l-4 border-blue-500 text-blue-200 p-5 rounded-md my-6 shadow-lg">
+                    <h3 class="text-xl font-bold text-blue-400 mb-3 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12 12 0 0012 21.45a12 12 0 008.618-15.408z" />
+                        </svg>
+                        Uzman Tavsiyesi: İkincil (Burner) Apple ID Stratejisi
+                    </h3>
+                    <p class="mb-3">Bu riskleri yönetmek için, bu süreç boyunca <strong>ana Apple ID'nizin ASLA kullanılmaması</strong> yönünde güçlü bir tavsiyede bulunulmaktadır.</p>
+                    <p>Bunun yerine, yalnızca bu yan yükleme işlemleri için kullanılacak, içinde hiçbir kişisel veri veya ödeme bilgisi bulunmayan yeni, "ikincil" (burner) bir Apple hesabı oluşturulmalıdır. Asıl risk, Apple'ın sunucularının, bu hesabın davranışını "anormal" olarak algılaması ve "kötüye kullanım" (abuse) olarak işaretlemesidir. İkincil bir hesap kullanmak, bu potansiyel yasağın ana hesabınızı etkilemesini engeller.</p>
+                </div>
+            </section>
+
+            <!-- Bölüm 2 -->
+            <section id="bolum2" class="mb-12">
+                <h2 class="text-2xl sm:text-3xl font-bold text-blue-300 mt-12 mb-6 border-b-2 border-gray-700 pb-2">Bölüm 2: Faz 1 - Windows PC'nin Hazırlanması (En Kritik Adım)</h2>
+                
+                <p>Tüm yan yükleme sürecinin teknik olarak en karmaşık ve en sık hatayla karşılaşılan aşaması, Windows bilgisayarının Apple'ın imzalama sunucularıyla iletişim kuracak şekilde doğru yapılandırılmasıdır.</p>
+
+                <h3 class="text-xl sm:text-2xl font-semibold text-gray-100 mt-8 mb-4">Temel Felsefe: "Anisette" Ekosistemini Hazırlamak</h3>
+                <p>SideStore ve AltServer, bir <code>.ipa</code> dosyasını imzalamak için Apple'ın sunucularına bağlandığında, kendilerinin meşru bir Apple istemcisi olduğunu "kanıtlamak" zorundadır. Bu kanıtlama verisine "Anisette" denir. Microsoft Store (MS Store) üzerinden indirilen Apple yazılımları, bu işlemi engeller. Bu nedenle, yalnızca Apple'ın kendi web sitesinden indirilen, doğrudan masaüstüne kurulan <code>.exe</code> sürümleri kullanılmalıdır.</p>
+
+                <h3 class="text-xl sm:text-2xl font-semibold text-gray-100 mt-8 mb-4">Adım 1: Mevcut Apple Yazılımlarını Sistemden Tamamen Arındırma</h3>
+                <p>Başlamadan önce, Denetim Masası > Program Ekle/Kaldır bölümü açılarak aşağıdaki yazılımların <strong>tümü</strong> (eğer yüklüyse) sistemden kaldırılmalıdır:</p>
+                <ul class="list-disc pl-6 mb-4 space-y-2">
+                    <li>iTunes</li>
+                    <li>iCloud</li>
+                    <li>Apple Software Update</li>
+                    <li>Apple Mobile Device Support</li>
+                    <li>Bonjour</li>
+                </ul>
+
+                <h3 class="text-xl sm:text-2xl font-semibold text-gray-100 mt-8 mb-4">Adım 2: Gerekli (Non-MS Store) Sürümlerin Kurulumu</h3>
+                <p>Apple, bu eski <code>.exe</code> sürümlerini bulmayı zorlaştırmıştır. Kurulum için aşağıdaki doğrudan indirme bağlantıları kullanılmalıdır:</p>
+                <ol class="list-decimal pl-6 mb-4 space-y-4">
+                    <li>
+                        <strong>iTunes (64-bit .exe):</strong>
+                        <a href="https://secure-appldnld.apple.com/itunes12/001-80053-20210422-E8A3B28C-A3B2-11EB-BE07-CE1B67FC6302/iTunes64Setup.exe" target="_blank" rel="noopener noreferrer" class="inline-block bg-gray-800 text-blue-400 font-mono px-3 py-2 rounded-md text-sm hover:bg-gray-700 transition-colors break-all">
+                            iTunes64Setup.exe İndir
+                        </a>
+                    </li>
+                    <li>
+                        <strong>iCloud (.exe):</strong>
+                        <a href="http://updates-http.cdn-apple.com/2020/windows/001-39935-20200911-1A70AA56-F448-11EA-8CC0-99D41950005E/iCloudSetup.exe" target="_blank" rel="noopener noreferrer" class="inline-block bg-gray-800 text-blue-400 font-mono px-3 py-2 rounded-md text-sm hover:bg-gray-700 transition-colors break-all">
+                            iCloudSetup.exe İndir
+                        </a>
+                    </li>
+                </ol>
+                <p>Her iki programı da kurduktan sonra, iCloud'u açıp (Bölüm 1'de oluşturulan ikincil Apple ID ile) giriş yapmanız ve iTunes'u açıp iPhone'unuzü USB kablosuyla bağlamanız gerekir. Cihazın iTunes'da başarıyla tanındığından ve "Bu Bilgisayara Güven" uyarısını onayladığınızdan emin olun.</p>
+            </section>
+
+            <!-- Bölüm 3 -->
+            <section id="bolum3" class="mb-12">
+                <h2 class="text-2xl sm:text-3xl font-bold text-blue-300 mt-12 mb-6 border-b-2 border-gray-700 pb-2">Bölüm 3: Faz 2 - SideStore için İlk Kurulum (Windows Üzerinden)</h2>
+                <p>Bu aşama, SideStore'u iPhone'a ilk kez yüklemek için bir "taşıyıcı" (vector) olarak AltServer yazılımını kullanacaktır.</p>
+                
+                <h3 class="text-xl sm:text-2xl font-semibold text-gray-100 mt-8 mb-4">Adım 1: Gerekli Araçları İndirme</h3>
+                <ol class="list-decimal pl-6 mb-4 space-y-2">
+                    <li><strong>AltServer (Windows):</strong> AltStore'un resmi web sitesinden indirin.</li>
+                    <li><strong>SideStore.ipa (Uygulamanın Kendisi):</strong> SideStore'un resmi GitHub "Releases" (Sürümler) sayfasından <code>SideStore.ipa</code> dosyasını indirin.</li>
+                    <li><strong>idevice_pair (Windows):</strong> SideStore'un indirme sayfasından temin edin (hata giderme için önerilir).</li>
+                </ol>
+
+                <h3 class="text-xl sm:text-2xl font-semibold text-gray-100 mt-8 mb-4">Adım 2: AltServer ile SideStore'u Yükleme</h3>
+                <ol class="list-decimal pl-6 mb-4 space-y-3">
+                    <li><code>altinstaller.zip</code> dosyasını çıkarın ve <code>setup.exe</code> ile AltServer'ı yükleyin.</li>
+                    <li>AltServer'ı çalıştırın. Windows görev çubuğunda bir elmas (◇) simgesi görünecektir.</li>
+                    <li>iPhone'u USB kablosuyla PC'ye bağlayın ve kilidini açın.</li>
+                    <li>Görev çubuğundaki AltServer simgesine, klavyenizdeki <strong>Shift tuşunu basılı tutarak</strong> tıklayın.</li>
+                    <li>"Sideload .ipa" seçeneğini belirleyin.</li>
+                    <li>İndirdiğiniz <code>SideStore.ipa</code> dosyasını seçin.</li>
+                    <li>İstendiğinde, <strong>ikincil (burner) Apple ID</strong> bilgilerinizi girin.</li>
+                    <li>İşlem tamamlandığında, SideStore simgesi cihazınızın ana ekranında görünecektir.</li>
+                </ol>
+            </section>
+
+            <!-- Bölüm 4 -->
+            <section id="bolum4" class="mb-12">
+                <h2 class="text-2xl sm:text-3xl font-bold text-blue-300 mt-12 mb-6 border-b-2 border-gray-700 pb-2">Bölüm 4: Faz 3 - iPhone Cihaz Yapılandırması (Geliştirici Modu Paradoksu)</h2>
+
+                <h3 class="text-xl sm:text-2xl font-semibold text-gray-100 mt-8 mb-4">Adım 1: Geliştirici Sertifikasına Güvenme (İlk Engel)</h3>
+                <p>Ana ekrandaki SideStore simgesine tıkladığınızda "Güvenilmeyen Geliştirici" uyarısı alacaksınız. Bunu aşmak için:</p>
+                <ol class="list-decimal pl-6 mb-4 space-y-2">
+                    <li><code>Ayarlar > Genel > VPN ve Aygıt Yönetimi</code> yolunu izleyin.</li>
+                    <li>"GELİŞTİRİCİ UYGULAMASI" başlığı altında, ikincil Apple ID'nizi seçin.</li>
+                    <li>"[E-posta Adresi] Adlı Geliştiriciye Güven" seçeneğine dokunarak onaylayın.</li>
+                </ol>
+
+                <h3 class="text-xl sm:text-2xl font-semibold text-gray-100 mt-8 mb-4">Adım 2: Geliştirici Modu'nu Etkinleştirme (İkinci Engel)</h3>
+                <p>iOS 16 ve üzeri sürümlerde, App Store dışından yüklenen uygulamaları engelleyen "Geliştirici Modu" kilidi bulunur. Bu seçenek varsayılan olarak gizlidir ve "Geliştirici Modu Paradoksu" olarak bilinen bir duruma yol açar.</p>
+                <p class="font-semibold text-gray-100 my-4">Doğru sıralama şu şekildedir:</p>
+                <ol class="list-decimal pl-6 mb-4 space-y-2">
+                    <li>Adım 1'i (Sertifikaya Güvenme) tamamlayın.</li>
+                    <li><code>Ayarlar > Gizlilik ve Güvenlik</code> menüsünü açın.</li>
+                    <li>Listenin en altına gidin. "Geliştirici Modu" (Developer Mode) seçeneği artık görünür olmalıdır.</li>
+                    <li>Bu seçeneği açın. Cihaz yeniden başlatılacaktır.</li>
+                </ol>
+                <p>Yeniden başlatmanın ardından, SideStore artık başlatılabilir durumdadır.</p>
+            </section>
+
+            <!-- Bölüm 5 -->
+            <section id="bolum5" class="mb-12">
+                <h2 class="text-2xl sm:text-3xl font-bold text-blue-300 mt-12 mb-6 border-b-2 border-gray-700 pb-2">Bölüm 5: Faz 4 - SideStore'un Cihaz Üzerinde Yapılandırılması (Bilgisayarsız Yetenek)</h2>
+                <p>Bu bölüm, SideStore'u PC'siz yenileme yeteneğini yapılandırır. SideStore, uygulama yenileme taleplerini yakalamak için cihaz üzerinde bir VPN profili kullanır.</p>
+
+                <h3 class="text-xl sm:text-2xl font-semibold text-gray-100 mt-8 mb-4">Yöntem A (Önerilen/Kolay Yöntem): StosVPN</h3>
+                <ol class="list-decimal pl-6 mb-4 space-y-2">
+                    <li>iPhone'unuzden App Store'u açın ve "StosVPN" adlı uygulamayı indirin ve kurun.</li>
+                    <li>StosVPN uygulamasını açın ve VPN yapılandırmasını cihazınıza eklemesine izin verin.</li>
+                </ol>
+
+                <h3 class="text-xl sm:text-2xl font-semibold text-gray-100 mt-8 mb-4">Yöntem B (Eski/Alternatif Yöntem): WireGuard</h3>
+                <ol class="list-decimal pl-6 mb-4 space-y-2">
+                    <li>App Store'dan "WireGuard" uygulamasını indirin ve kurun.</li>
+                    <li>SideStore'un resmi GitHub deposundan özel bir WireGuard yapılandırma dosyası (<code>SideStore.conf</code>) indirin.</li>
+                    <li>İndirilen bu <code>.conf</code> dosyasını WireGuard uygulamasına aktarın ve tüneli etkinleştirin.</li>
+                </ol>
+
+                <h3 class="text-xl sm:text-2xl font-semibold text-gray-100 mt-8 mb-4">Son Yapılandırma Adımları</h3>
+                <ol class="list-decimal pl-6 mb-4 space-y-2">
+                    <li>SideStore uygulamasını açın.</li>
+                    <li><code>Settings</code> (Ayarlar) sekmesine gidin ve <strong>ikincil (burner) Apple ID</strong>'niz ile "Sign In" (Giriş Yap) yapın.</li>
+                    <li><code>My Apps</code> (Uygulamalarım) sekmesine dönün.</li>
+                    <li>StosVPN veya WireGuard VPN tünelinin aktif olduğundan emin olun.</li>
+                    <li>"Refresh All" (Tümünü Yenile) düğmesine basın.</li>
+                </ol>
+                <p>Eğer bu adım başarılı olursa, PC'ye olan fiziksel bağımlılık tamamen sona ermiştir.</p>
+            </section>
+
+            <!-- Bölüm 6 -->
+            <section id="bolum6" class="mb-12">
+                <h2 class="text-2xl sm:text-3xl font-bold text-blue-300 mt-12 mb-6 border-b-2 border-gray-700 pb-2">Bölüm 6: SideStore ile .ipa Uygulamalarını Yükleme</h2>
+                <p>İstenilen herhangi bir <code>.ipa</code> dosyasını (örneğin yamalanmış Spotify) yüklemek basit bir işlemdir.</p>
+
+                <h3 class="text-xl sm:text-2xl font-semibold text-gray-100 mt-8 mb-4">Ön Koşul</h3>
+                <p>Yüklemek istediğiniz <code>.ipa</code> dosyası, iPhone'unuzun 'Dosyalar' uygulamasında (örneğin 'İndirilenler' klasöründe) hazır bulunmalıdır.</p>
+
+                <h3 class="text-xl sm:text-2xl font-semibold text-gray-100 mt-8 mb-4">Yöntem 1: Doğrudan Yükleme ('+' Butonu)</h3>
+                <ol class="list-decimal pl-6 mb-4 space-y-2">
+                    <li>Cihazınızda StosVPN'in (veya WireGuard'ın) aktif olduğundan emin olun.</li>
+                    <li>SideStore uygulamasını açın ve <code>My Apps</code> sekmesine gidin.</li>
+                    <li>Sol (veya sağ) üst köşedeki '+' (artı) simgesine dokunun.</li>
+                    <li><code>.ipa</code> dosyasını bulun ve seçin. SideStore, dosyayı imzalayacak ve yükleyecektir.</li>
+                </ol>
+
+                <h3 class="text-xl sm:text-2xl font-semibold text-gray-100 mt-8 mb-4">Yöntem 2: 'Paylaş' Menüsü (Önerilen)</h3>
+                <ol class="list-decimal pl-6 mb-4 space-y-2">
+                    <li><code>Dosyalar</code> (Files) uygulamasında veya Safari'nin indirme yöneticisinde <code>.ipa</code> dosyasına gelin.</li>
+                    <li>iOS "Paylaş" (Share) simgesine dokunun.</li>
+                    <li>Uygulamalar listesinden "SideStore" simgesini seçin.</li>
+                    <li>SideStore otomatik olarak açılacak ve yükleme kuyruğuna alacaktır.</li>
+                </ol>
+
+                <h3 class="text-xl sm:text-2xl font-semibold text-gray-100 mt-8 mb-4">Uygulama Yaşam Döngüsü: 7 Günlük Sınır</h3>
+                <p>Normal (ücretsiz) Apple ID'ler kullanılarak imzalanan her uygulama, 7 günlük bir geçerlilik süresine sahiptir. Bu, 7 günün sonunda uygulamanın (SideStore'un kendisi dahil) "süresinin dolacağı" (expire) anlamına gelir. Bu durumu önlemek için, 7 gün dolmadan önce (StosVPN aktifken) SideStore uygulamasını açıp "Refresh All" (Tümünü Yenile) düğmesine basmak gerekir.</p>
+            </section>
+
+            <!-- Bölüm 7 -->
+            <section id="bolum7" class="mb-12">
+                <h2 class="text-2xl sm:text-3xl font-bold text-blue-300 mt-12 mb-6 border-b-2 border-gray-700 pb-2">Bölüm 7: Gelişmiş Kullanım: JIT ve Otomatik Yenileme</h2>
+                
+                <h3 class="text-xl sm:text-2xl font-semibold text-gray-100 mt-8 mb-4">JIT (Just-in-Time) Etkinleştirme</h3>
+                <ul class="list-disc pl-6 mb-4 space-y-2">
+                    <li><strong>JIT Nedir?</strong> Bazı uygulamaların (özellikle emülatörler) yüksek performansla çalışması için gereken bir teknolojidir.</li>
+                    <li><strong>Nasıl Etkinleştirilir?</strong> SideStore, JIT'i etkinleştirmek için "StikDebug" adlı bir araç kullanır.</li>
+                    <li><strong>Prosedür:</strong>
+                        <ol class="list-decimal pl-6 mt-2 space-y-1">
+                            <li>App Store'dan "StikDebug" uygulamasını indirin.</li>
+                            <li>JIT etkinleştirmek istediğinizde, StikDebug uygulamasını açın ve içindeki VPN'i etkinleştirin.</li>
+                            <li>Uygulamadan JIT gerektiren uygulamayı seçin. StikDebug, o uygulamaya bir "hata ayıklayıcı" (debugger) ekleyerek JIT'i etkinleştirir.</li>
+                        </ol>
+                    </li>
+                </ul>
+
+                <h3 class="text-xl sm:text-2xl font-semibold text-gray-100 mt-8 mb-4">Otomatik Uygulama Yenileme (Automation)</h3>
+                <p>7 günde bir manuel olarak "Refresh All" düğmesine basma zorunluluğu, iOS'un yerleşik "Kestirmeler" (Shortcuts) uygulaması kullanılarak tamamen otomatikleştirilebilir.</p>
+                <p class="font-semibold text-gray-100 my-4">Önerilen Otomasyon Yöntemi:</p>
+                <ol class="list-decimal pl-6 mb-4 space-y-2">
+                    <li><code>Kestirmeler</code> uygulamasını açın ve <code>Otomasyon</code> sekmesine gidin.</li>
+                    <li><code>Yeni Otomasyon</code> oluşturun.</li>
+                    <li>Tetikleyici olarak "Şarj Aleti (Charger)" veya "Günün Belirli Bir Saati" seçin.</li>
+                    <li>"Hemen Çalıştır" (Run Immediately) seçeneğini işaretleyin. Bu, otomasyonun sizden onay istemeden arka planda çalışmasını sağlar.</li>
+                    <li>Eylem olarak, SideStore'u açıp yenileme işlemini başlatan (topluluktan bulunan) Kestirme'yi seçin.</li>
+                </ol>
+                <p>Bu otomasyon kurulduğunda, sistem "ayarla ve unut" (set-it-and-forget-it) bir çözüme dönüşür.</p>
+            </section>
+
+            <!-- Bölüm 8 -->
+            <section id="bolum8" class="mb-12">
+                <h2 class="text-2xl sm:text-3xl font-bold text-blue-300 mt-12 mb-6 border-b-2 border-gray-700 pb-2">Bölüm 8: Analiz ve Rehber: "Yamalanmış" .ipa Dosyalarını (Spotify vb.) Bulma</h2>
+                <p>Bu bölüm, teknik ve yasal açıdan riskli bir "gri alan" (grey area) olduğu konusunda net bir uyarı yapılmalıdır.</p>
+
+                <!-- Güvenlik Uyarısı -->
+                <div class="bg-yellow-900/30 border-l-4 border-yellow-500 text-yellow-200 p-5 rounded-md my-6 shadow-lg">
+                    <h3 class="text-xl font-bold text-yellow-400 mb-3 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Güvenlik Uyarısı: Doğrulanmamış .ipa Riskleri
+                    </h3>
+                    <p class="mb-3">Bölüm 1'de bahsedilen riskler bu noktada en üst seviyededir. "Yamalanmış" bir uygulama, orijinal uygulamanın koduna ek olarak zararlı kodların enjekte edildiği bir "tedarik zinciri saldırısı" kurbanı olabilir. İndirilen <code>Spotify Premium.ipa</code> dosyası, arka planda bankacılık parolanızı kaydeden bir tuş vuruşu kaydedici (keylogger) veya kişisel verilerinizi çalan bir casus yazılım içerebilir.</p>
+                </div>
+
+                <h3 class="text-xl sm:text-2xl font-semibold text-gray-100 mt-8 mb-4">Spesifik Spotify Yamaları (Ne Aranmalı)</h3>
+                <p>Kullanıcının aradığı özellikler (reklamsız müzik, sınırsız atlama) genellikle belirli "tweak"ler (yamalar) aracılığıyla sağlanır:</p>
+                <ul class="list-disc pl-6 mb-4 space-y-2">
+                    <li><strong>Spotilife / SpotilifeC:</strong> Toplulukta uzun süredir bilinen bir yamadır. SpotilifeC, bu yamanın daha yeni Spotify sürümleriyle çalışması için derlenmiş halidir.</li>
+                    <li><strong>EeveeSpotify / SpotC++:</strong> Bunlar daha modern alternatiflerdir.</li>
+                </ul>
+
+                <h3 class="text-xl sm:text-2xl font-semibold text-gray-100 mt-8 mb-4">.ipa Kaynakları (Repolar) ve Güvenlik Değerlendirmesi</h3>
+                <p>SideStore, AltStore gibi, uygulama kaynakları (App Sources) veya "Depolar" (Repo) eklemeyi destekler.</p>
+                <ul class="list-disc pl-6 mb-4 space-y-2">
+                    <li><strong>Topluluklar:</strong> <code>r/sideloaded</code> (Reddit), güvenilir kaynakları, .ipa'ları ve repoları tartışmak için ana merkezdir.</li>
+                    <li><strong>GitHub:</strong> Mümkün olan en güvenli yöntem, yamanın (örn. SpotilifeC) açık kaynak kodlu projesinin GitHub sayfasına gitmek ve <code>.ipa</code> dosyasını doğrudan "Releases" (Sürümler) bölümünden indirmektir.</li>
+                    <li><strong>Doğrudan Depo (Repo) URL'leri:</strong>
+                        <ul class="list-disc pl-6 mt-2 space-y-1">
+                            <li><strong>Güvenilir Örnek:</strong> <code>https://ipa.cypwn.xyz/cypwn.json</code>. Bu depo, toplulukta oldukça saygındır.</li>
+                            <li><strong>Karışık/Riskli Örnek:</strong> <code>https://repository.apptesters.org</code>. Bu depo, ücretli sertifika satışları nedeniyle toplulukta "uzak durulması" yönünde güçlü uyarılara sahiptir.</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h3 class="text-xl sm:text-2xl font-semibold text-gray-100 mt-8 mb-4">.ipa Kaynak Güvenlik Seviyesi Değerlendirmesi</h3>
+                <p>Potansiyel kaynaklar risk seviyelerine göre aşağıdaki gibi sınıflandırılabilir:</p>
+                
+                <!-- Güvenlik Tablosu -->
+                <div class="shadow-lg rounded-lg overflow-x-auto my-6">
+                    <table class="min-w-full w-full divide-y divide-gray-700 bg-gray-800">
+                        <thead class="bg-gray-700">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Kaynak Türü</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Örnek(ler)</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Güvenlik Düzeyi</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Uzman Notu</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-700">
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-100">Açık Kaynak Projeler</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">GitHub (örn. SpotilifeC)</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-green-400">En Yüksek (Güvenli)</td>
+                                <td class="px-6 py-4 text-sm text-gray-300 whitespace-normal">Kod denetlenebilirdir. Sadece GitHub "Releases" bölümünden indirilmelidir.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-100">Topluluk Tarafından Denetlenen Repolar</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300"><code>cypwn.xyz</code></td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-yellow-400">Orta (Dikkatli Olun)</td>
+                                <td class="px-6 py-4 text-sm text-gray-300 whitespace-normal"><code>r/sideloaded</code> gibi topluluklarda geniş çapta güvenilmektedir. Yine de risk mevcuttur.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-100">Topluluktan Düşük Puan Alan Repolar</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300"><code>apptesters.org</code></td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-red-400">Düşük (Kaçının)</td>
+                                <td class="px-6 py-4 text-sm text-gray-300 whitespace-normal">Topluluk tarafından *hizmetleri* konusunda "uzak durulması" yönünde güçlü uyarılar mevcuttur.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-100">Genel .ipa Siteleri / Telegram</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">AppDB, IOSGods</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-red-500">Çok Düşük (Yüksek Risk)</td>
+                                <td class="px-6 py-4 text-sm text-gray-300 whitespace-normal">Kötü amaçlı yazılım enjeksiyonu riski en yüksektir.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-100">Ücretli İmza Hizmetleri</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">Genel "sertifika satın al" siteleri</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-red-500">Dolandırıcılık Riski</td>
+                                <td class="px-6 py-4 text-sm text-gray-300 whitespace-normal">Bu hizmetler neredeyse her zaman kısa süre sonra Apple tarafından iptal edilir (revoke) ve para kaybına yol açar.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Bölüm 9 -->
+            <section id="bolum9" class="mb-12">
+                <h2 class="text-2xl sm:text-3xl font-bold text-blue-300 mt-12 mb-6 border-b-2 border-gray-700 pb-2">Bölüm 9: Sonuç ve En İyi Uygulama Yöntemleri</h2>
+                <p>iPhone ve Windows kullanarak SideStore ile başarılı bir yan yükleme sistemi kurmak, birden fazla kritik teknik adımı doğru sırayla uygulamayı gerektiren karmaşık bir süreçtir.</p>
+                <p class="font-semibold text-gray-100 my-4">Güvenli ve sürdürülebilir bir yan yükleme deneyimi için aşağıdaki uzman kontrol listesinin uygulanması tavsiye edilir:</p>
+                <ol class="list-decimal pl-6 mb-4 space-y-3">
+                    <li><strong>İkincil Apple ID Kullanımı (Kural 1):</strong> Ana Apple hesabınızın güvenliğini korumak için daima ikincil, verisiz bir "burner" hesap kullanın (Bölüm 1).</li>
+                    <li><strong>Windows Ön Koşullarını Atlamayın:</strong> Başarısızlığın bir numaralı nedeni, Microsoft Store (UWP) sürümleri yerine gerekli <code>.exe</code> (Non-MS Store) iTunes ve iCloud sürümlerinin kurulmamasıdır (Bölüm 2).</li>
+                    <li><strong>Geliştirici Modu Sıralaması:</strong> "Geliştirici Modu" seçeneğinin, ancak bir uygulama yüklendikten ve <code>VPN ve Aygıt Yönetimi</code> altından "Güven"ildikten *sonra* görüneceğini unutmayın (Bölüm 4).</li>
+                    <li><strong>.ipa Kaynaklarını Doğrulayın:</strong> En büyük güvenlik riski indirdiğiniz <code>.ipa</code> dosyasıdır. Mümkün olan her durumda, doğrudan açık kaynaklı bir GitHub projesinin "Releases" (Sürümler) sayfasından indirme yapın (Bölüm 8).</li>
+                    <li><strong>Sistemi Otomatikleştirin:</strong> Manuel yenileme (refresh) ile uğraşmamak için iOS "Kestirmeler" uygulamasını kullanarak "Şarja Takıldığında" gibi bir tetikleyici ile otomatik yenileme otomasyonu kurun (Bölüm 7).</li>
+                </ol>
+            </section>
+
+        </article>
+        
+        <!-- Footer -->
+        <footer class="text-center text-gray-500 mt-16 border-t border-gray-700 pt-8">
+            <p>&copy; 2025 Kapsamlı SideStore Rehberi. Bu web sayfası bilgilendirme amacıyla oluşturulmuştur.</p>
+            <p class="text-sm mt-2">Bu sitede açıklanan yöntemler teknik riskler içerebilir. Sorumluluk kullanıcıya aittir.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
